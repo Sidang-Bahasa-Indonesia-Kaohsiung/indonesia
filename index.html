@@ -3,9 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Latihan Berbicara Bahasa Indonesia</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M2 16a8 8 0 0 1 8-8h44a8 8 0 0 1 8 8v16H2z' fill='%23CE1126'/%3E%3Cpath d='M2 32h60v16a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8z' fill='%23FFFFFF'/%3E%3Crect x='2' y='8' width='60' height='48' rx='8' fill='none' stroke='%2394A3B8' stroke-width='2'/%3E%3C/svg%3E" />
   <style>
@@ -149,6 +146,95 @@
       overflow: hidden;
       transition: border-color 0.25s ease, background-color 0.25s ease;
       --word-scale: 1;
+    }
+
+    /* 初期待機画面のウェルカム表示 */
+    .welcome-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: clamp(14px, 2.6vh, 26px);
+      padding: 20px;
+      max-width: 100%;
+      animation: welcomeFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .welcome-title {
+      font-size: clamp(2.1rem, 7.6vw, 6.2rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.12;
+      white-space: nowrap;
+      background: linear-gradient(120deg, #38bdf8 0%, #34d399 30%, #facc15 62%, #fb7185 85%, #38bdf8 100%);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 26px rgba(56, 189, 248, 0.28));
+      animation: welcomeGradientShift 7s ease-in-out infinite;
+    }
+
+    .welcome-divider {
+      width: clamp(96px, 18vw, 220px);
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #34d399, #facc15, #fb7185);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+      opacity: 0.9;
+    }
+
+    .welcome-sub {
+      font-size: clamp(1rem, 2.3vw, 1.8rem);
+      font-weight: 700;
+      color: #cbd5e1;
+      letter-spacing: 0.06em;
+      line-height: 1.5;
+    }
+
+    .welcome-highlight {
+      font-weight: 900;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .welcome-highlight-alt {
+      font-weight: 900;
+      background: linear-gradient(90deg, #facc15, #fb7185);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes welcomeFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes welcomeGradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* 初期待機中のみ右下のプルダウン枠をふんわり発光 */
+    body.standby-guide #mode-dropdown:not(.open) #mode-trigger {
+      border-color: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+      animation: modeTriggerPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes modeTriggerPulse {
+      0%, 100% {
+        border-color: rgba(56, 189, 248, 0.65);
+        box-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
+      }
+      50% {
+        border-color: rgba(52, 211, 153, 0.95);
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.65), 0 0 28px rgba(52, 211, 153, 0.35);
+      }
     }
 
     .word-line {
@@ -504,9 +590,6 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* =========================================================
-       PC / 通常表示：2人抽籤（pair-draw）の枠と文字サイズ
-       ========================================================= */
     .pair-slots-row {
       width: 100%;
       max-width: 960px;
@@ -537,9 +620,6 @@
       overflow: visible;
     }
 
-    /* =========================================================
-       PC / 通常表示：1人抽籤（solo-draw-mode）の枠と文字サイズ
-       ========================================================= */
     .card.solo-draw-mode .pair-slots-row {
       max-width: 1080px;
     }
@@ -671,7 +751,6 @@
       text-shadow: 0 0 26px rgba(52, 211, 153, 0.42);
     }
 
-    /* 決定時に膨らんで枠・文字と重ならないよう transform 拡大を廃止 */
     .pair-amp {
       align-self: center;
       font-size: clamp(1.5rem, 3vw, 2.5rem);
@@ -859,6 +938,7 @@
       gap: 10px;
       min-width: 215px;
       text-align: left;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .mode-arrow {
@@ -1051,9 +1131,7 @@
       font-family: monospace;
     }
 
-    /* =========================================================
-       スマホ表示（768px以下）：@media ブロック内
-       ========================================================= */
+    /* スマホ表示（768px以下） */
     @media (max-width: 768px) {
       main {
         padding: 2px;
@@ -1069,6 +1147,11 @@
 
       .word-box {
         padding: 4px;
+      }
+
+      .welcome-wrap {
+        padding: 14px;
+        gap: 12px;
       }
 
       .meaning-line {
@@ -1227,7 +1310,7 @@
     }
   </style>
 </head>
-<body>
+<body class="standby-guide">
   <main>
     <div id="card-1" class="card blank-standby">
       <div id="word-1" class="word-box"></div>
@@ -2485,6 +2568,7 @@
       spaceActionLabel.textContent = isPairDrawMode()
         ? "抽籤配對"
         : (isSoloDrawMode() ? "1人抽籤" : (isTimerRunning ? "停止作答" : "下一題"));
+      document.body.classList.toggle("standby-guide", isBlankStandby);
       card1.classList.toggle("paused", !pairActive && !isStandby && isPaused);
       card1.classList.toggle("pair-mode-selected", isPairDrawMode() || isSoloDrawMode());
       card1.classList.toggle("pair-draw-active", pairActive);
@@ -2560,6 +2644,26 @@
       clearPairStageDom();
       container.classList.remove("revealed", "encouraging", "answered-celebrate", "paused", "number-mode", "pair-mode", "bible-mode");
       container.innerHTML = "";
+      if (!isBlankStandby) return;
+
+      const wrap = document.createElement("div");
+      wrap.className = "welcome-wrap";
+
+      const title = document.createElement("div");
+      title.className = "welcome-title";
+      title.textContent = "Selamat Datang!";
+
+      const divider = document.createElement("div");
+      divider.className = "welcome-divider";
+
+      const sub = document.createElement("div");
+      sub.className = "welcome-sub";
+      sub.innerHTML = '請點擊<span class="welcome-highlight">右下方選單</span>，選擇要練習的<span class="welcome-highlight-alt">步驟</span>';
+
+      wrap.appendChild(title);
+      wrap.appendChild(divider);
+      wrap.appendChild(sub);
+      container.appendChild(wrap);
     }
 
     function renderModeBanner(container, modeLabelId, subtitle = "") {
@@ -3340,19 +3444,6 @@
       } catch (_) {}
     }
 
-    function unlockAudio() {
-      if (!soundOn) return;
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      try {
-        const buf = ctx.createBuffer(1, 1, ctx.sampleRate);
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        src.connect(ctx.destination);
-        src.start(0);
-      } catch (_) {}
-    }
-
     function getNoiseBuffer() {
       const ctx = ensureAudio();
       if (!ctx) return null;
@@ -3616,63 +3707,6 @@
         gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start(start);
-        osc.stop(start + 0.3);
-      });
-    }
-
-    function playStopChime() {
-      if (!soundOn) return;
-      ensureAudio();
-      if (!audioCtx) return;
-      [587.33, 880].forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        const start = audioCtx.currentTime + i * 0.08;
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.11, start);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.2);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(start);
-        osc.stop(start + 0.22);
-      });
-    }
-
-    function playCelebrateSound() {
-      if (!soundOn) return;
-      ensureAudio();
-      if (!audioCtx) return;
-      [587.33, 783.99, 1046.5].forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        const start = audioCtx.currentTime + i * 0.075;
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.12, start);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.26);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(start);
-        osc.stop(start + 0.28);
-      });
-    }
-
-    function playEncouragingSound() {
-      if (!soundOn) return;
-      ensureAudio();
-      if (!audioCtx) return;
-      [523.25, 659.25, 783.99].forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        const start = audioCtx.currentTime + i * 0.1;
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.1, start);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
         osc.start(start);
         osc.stop(start + 0.3);
       });
